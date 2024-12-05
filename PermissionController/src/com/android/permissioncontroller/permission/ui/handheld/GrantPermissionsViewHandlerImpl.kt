@@ -51,6 +51,7 @@ import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity.ALLOW_ALL_BUTTON
 import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity.ALLOW_ALWAYS_BUTTON
+import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
 import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity.ALLOW_BUTTON
 import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity.ALLOW_FOREGROUND_BUTTON
 import com.android.permissioncontroller.permission.ui.GrantPermissionsActivity.ALLOW_ONE_TIME_BUTTON
@@ -392,6 +393,14 @@ class GrantPermissionsViewHandlerImpl(
                 } else {
                     View.GONE
                 }
+            val button = buttons[pos]
+            if (button != null && buttonVisibilities[pos] &&
+                GrantPermissionsActivity.isAllowButton(pos) &&
+                mActivity.packageManager.hasSystemFeature("com.losp.privacy")
+            ) {
+                button.isEnabled = false
+                button.postDelayed({ button.isEnabled = true }, 1000)
+            }
             if (pos == ALLOW_FOREGROUND_BUTTON && buttonVisibilities[pos]) {
                 if (
                     locationVisibilities[LOCATION_ACCURACY_LAYOUT] &&
